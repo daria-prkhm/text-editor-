@@ -1,0 +1,5 @@
+﻿# Visual Studio files and folders to ignore
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo

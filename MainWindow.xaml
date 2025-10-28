@@ -1,0 +1,76 @@
+﻿<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Текстовий Файл" 
+        Height="550" Width="800"
+        FontFamily="Segoe UI"
+        Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,10">
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                <Button Content="📁 Вибрати Файл"
+                        Click="OpenFile_Click"
+                        Padding="15,8"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Background="#007ACC"
+                        Foreground="White"
+                        BorderBrush="#007ACC"
+                        BorderThickness="1"
+                        Cursor="Hand"/>
+
+                <Button Name="SaveButton"
+                        Content="💾 Зберегти"
+                        Margin="10,0,0,0"
+                        Padding="15,8"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Background="#28A745"
+                        Foreground="White"
+                        BorderBrush="#28A745"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Click="SaveFile_Click" 
+                        IsEnabled="True"/>
+
+            </StackPanel>
+
+            <TextBlock Name="FilePathLabel"
+                       Text="Файл не вибрано. Перетягніть сюди файл або натисніть 'Вибрати Файл'."
+                       Margin="5,5,5,0"
+                       Foreground="#6C757D"
+                       FontSize="12"
+                       TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+
+        <TextBox Name="FileContentTextBox"
+                 Grid.Row="1"
+                 Padding="10"
+                 Background="White"
+                 BorderBrush="#CED4DA"
+                 BorderThickness="1"
+                 
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 IsReadOnly="False" 
+                 FontSize="14"
+                 Foreground="#212529"
+                 
+                 AllowDrop="True" 
+                 Drop="FileContentTextBox_Drop"
+                 PreviewDragOver="FileContentTextBox_PreviewDragOver">
+            <TextBox.ToolTip>
+                <TextBlock Text="Перетягніть текстовий файл сюди (.txt)"/>
+            </TextBox.ToolTip>
+        </TextBox>
+
+    </Grid>
+</Window>
